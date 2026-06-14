@@ -1,0 +1,190 @@
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #020617
+    );
+}
+
+.main-title {
+    font-size: 3rem;
+    text-align: center;
+    color: white;
+    font-weight: 800;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+}
+
+.stButton>button {
+    width: 100%;
+    background: linear-gradient(
+        90deg,
+        #6366f1,
+        #8b5cf6
+    );
+    color: white;
+    border: none;
+    border-radius: 12px;
+    height: 50px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.stTextArea textarea {
+    border-radius: 15px;
+}
+
+.response-box {
+    background: #111827;
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+}
+
+.flashcard {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    margin-bottom: 20px;
+
+    transition: 0.3s;
+}
+
+.flashcard:hover{
+    transform: translateY(-5px);
+}
+
+.quiz-card{
+    background: rgba(255,255,255,0.06);
+    padding:20px;
+    border-radius:20px;
+}
+
+/* Import modern font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Main App Background */
+.stApp {
+    background: linear-gradient(
+        135deg,
+        #0f172a 0%,
+        #1e293b 50%,
+        #111827 100%
+    );
+    color: white;
+}
+
+/* Main Title */
+.main-title {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0;
+    letter-spacing: 1px;
+}
+
+/* Subtitle */
+.subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #cbd5e1;
+    margin-bottom: 40px;
+}
+
+/* Info Cards */
+[data-testid="stAlert"] {
+    border-radius: 18px !important;
+    border: none !important;
+    padding: 15px !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+[data-testid="stAlert"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(59,130,246,0.3);
+}
+
+/* Blue Cards */
+.stInfo {
+    background: rgba(30, 41, 59, 0.8) !important;
+    color: white !important;
+    border-left: 4px solid #3b82f6 !important;
+}
+
+/* Success Card */
+.stSuccess {
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-left: 4px solid #10b981 !important;
+    color: white !important;
+    border-radius: 18px !important;
+}
+
+/* Image Styling */
+img {
+    border-radius: 22px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    margin-top: 15px;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: rgba(15, 23, 42, 0.95);
+    border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+section[data-testid="stSidebar"] * {
+    color: white !important;
+}
+
+/* Feature Section Spacing */
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    max-width: 1200px;
+}
+
+/* Optional Glass Effect */
+.glass-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+}
+
+/* Hide Streamlit Footer */
+footer {
+    visibility: hidden;
+}
+
+#MainMenu {
+    visibility: hidden;
+}
+
+/* Smooth Animations */
+* {
+    transition: all 0.25s ease;
+}
