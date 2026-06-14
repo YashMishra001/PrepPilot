@@ -3,18 +3,12 @@ import json
 import re
 from gemini_helper import get_response
 
-# -----------------------------------
-# Page Config
-# -----------------------------------
 st.set_page_config(
     page_title="AI Flashcards",
     page_icon="🧠",
     layout="wide"
 )
 
-# -----------------------------------
-# Modern CSS
-# -----------------------------------
 st.markdown("""
 <style>
 
@@ -153,17 +147,11 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# -----------------------------------
-# Helper Function
-# -----------------------------------
 def clean_html(text):
     return re.sub(r'<[^>]+>', '', str(text))
 
-# -----------------------------------
-# Header
-# -----------------------------------
 st.markdown(
-    "<h1 class='main-title'>🧠 AI Flashcards</h1>",
+    "<h1 class='main-title'> AI Flashcards</h1>",
     unsafe_allow_html=True
 )
 
@@ -174,7 +162,7 @@ st.markdown(
 
 st.markdown("""
 <div class="hero">
-    <h3>🚀 Interactive AI Study Cards</h3>
+    <h3> Interactive AI Study Cards</h3>
     <p>
         Enter any topic and instantly generate flashcards designed
         to improve memory retention, understanding, and exam preparation.
@@ -182,28 +170,22 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# -----------------------------------
-# Topic Input
-# -----------------------------------
 st.markdown('<div class="input-box">', unsafe_allow_html=True)
 
 topic = st.text_input(
-    "📚 Enter Topic",
+    " Enter Topic",
     placeholder="Example: Artificial Intelligence, Python, Photosynthesis..."
 )
 
 st.markdown('</div>', unsafe_allow_html=True)
 
-# -----------------------------------
-# Generate Flashcards
-# -----------------------------------
-if st.button("🚀 Generate Flashcards"):
+if st.button(" Generate Flashcards"):
 
     if not topic.strip():
         st.warning("Please enter a topic.")
         st.stop()
 
-    with st.spinner("🧠 Generating flashcards..."):
+    with st.spinner(" Generating flashcards..."):
 
         prompt = f"""
         You are an expert teacher.
@@ -248,9 +230,6 @@ if st.button("🚀 Generate Flashcards"):
             st.error("Failed to generate flashcards.")
             st.code(str(e))
 
-# -----------------------------------
-# Flashcard Display
-# -----------------------------------
 if "cards" in st.session_state:
 
     cards = st.session_state.cards
@@ -261,10 +240,8 @@ if "cards" in st.session_state:
 
     progress = (current + 1) / total
 
-    # Progress Bar
     st.progress(progress)
 
-    # Stats Row
     col1, col2, col3 = st.columns(3)
 
     with col1:
@@ -291,17 +268,15 @@ if "cards" in st.session_state:
         </div>
         """, unsafe_allow_html=True)
 
-    # Card Counter
     st.markdown(
         f"""
         <div class="counter">
-            📖 Card {current + 1} of {total}
+             Card {current + 1} of {total}
         </div>
         """,
         unsafe_allow_html=True
     )
 
-    # Question Card
     st.markdown(
         f"""
         <div class="flashcard">
@@ -315,7 +290,6 @@ if "cards" in st.session_state:
 
     st.write("")
 
-    # Reveal Answer
     if not st.session_state.show_answer:
 
         if st.button("👁 Reveal Answer"):
@@ -328,7 +302,7 @@ if "cards" in st.session_state:
 
         st.markdown("""
         <div class="answer-card">
-            <h3>💡 Answer</h3>
+            <h3>Answer</h3>
         </div>
         """, unsafe_allow_html=True)
 
@@ -337,7 +311,6 @@ if "cards" in st.session_state:
 
     st.write("")
 
-    # Navigation Buttons
     col1, col2, col3 = st.columns(3)
 
     with col1:
@@ -348,7 +321,7 @@ if "cards" in st.session_state:
                 st.rerun()
 
     with col2:
-        if st.button("🔄 Restart"):
+        if st.button("Restart"):
             st.session_state.current = 0
             st.session_state.show_answer = False
             st.rerun()
@@ -360,12 +333,11 @@ if "cards" in st.session_state:
                 st.session_state.show_answer = False
                 st.rerun()
 
-    # Completion Message
     if current == total - 1:
 
         st.markdown("""
         <div class="completion-box">
-            <h2>🎉 Well Done!</h2>
+            <h2>Well Done!</h2>
             <p>
                 You've completed all flashcards for this topic.
                 Review them again or generate a new set to strengthen

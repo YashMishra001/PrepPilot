@@ -6,7 +6,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# Modern CSS
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
@@ -110,7 +110,7 @@ footer {visibility:hidden;}
 </style>
 """, unsafe_allow_html=True)
 
-# Title
+
 st.markdown(
     "<h1 class='main-title'>🎓 AI Study Buddy</h1>",
     unsafe_allow_html=True
@@ -121,10 +121,9 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-# Hero Section
 st.markdown("""
 <div class="hero-card">
-    <h3>🚀 Your Personal AI Learning Assistant</h3>
+    <h3> Your Personal AI Learning Assistant</h3>
     <p>
         Explain concepts, summarize notes, generate quizzes,
         and create flashcards instantly using AI.
@@ -132,7 +131,7 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# Features
+
 col1, col2 = st.columns(2)
 
 with col1:
@@ -177,15 +176,15 @@ with col2:
     </div>
     """, unsafe_allow_html=True)
 
-# Banner Image
+
 st.image(
     "https://images.unsplash.com/photo-1522202176988-66273c2fd55f",
     use_container_width=True
 )
 
-# Footer Message
+
 st.markdown("""
 <div class="success-box">
-    ✅ Select a feature from the sidebar to start learning smarter.
+     Select a feature from the sidebar to start learning smarter.
 </div>
 """, unsafe_allow_html=True)

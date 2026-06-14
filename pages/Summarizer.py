@@ -1,14 +1,12 @@
 import streamlit as st
 from gemini_helper import get_response
 
-# ---------- PAGE CONFIG ----------
 st.set_page_config(
     page_title="Notes Summarizer",
     page_icon="📝",
     layout="wide"
 )
 
-# ---------- CUSTOM CSS ----------
 st.markdown("""
 <style>
 
@@ -79,51 +77,48 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ---------- HEADER ----------
 st.markdown("""
 <div class="main-header">
-    <h1>📝 Notes Summarizer</h1>
+    <h1> Notes Summarizer</h1>
     <p>Turn lengthy notes into concise and organized study material</p>
 </div>
 """, unsafe_allow_html=True)
 
-# ---------- FEATURES ----------
 col1, col2, col3 = st.columns(3)
 
 with col1:
     st.markdown("""
     <div class="feature-card">
-        📄 Short Summary
+         Short Summary
     </div>
     """, unsafe_allow_html=True)
 
 with col2:
     st.markdown("""
     <div class="feature-card">
-        📌 Key Points
+         Key Points
     </div>
     """, unsafe_allow_html=True)
 
 with col3:
     st.markdown("""
     <div class="feature-card">
-        📚 Important Definitions
+         Important Definitions
     </div>
     """, unsafe_allow_html=True)
 
-# ---------- INPUT SECTION ----------
+
 st.markdown('<div class="editor-card">', unsafe_allow_html=True)
 
 notes = st.text_area(
-    "📋 Paste Your Notes",
+    " Paste Your Notes",
     placeholder="Paste lecture notes, textbook content, articles, or study material here...",
     height=320
 )
 
 st.markdown('</div>', unsafe_allow_html=True)
 
-# ---------- BUTTON ----------
-if st.button("🚀 Generate Summary"):
+if st.button(" Generate Summary"):
 
     if not notes.strip():
         st.warning("Please paste some notes first.")
@@ -140,12 +135,12 @@ if st.button("🚀 Generate Summary"):
         - Important Definitions
         """
 
-        with st.spinner("🤖 Analyzing and summarizing notes..."):
+        with st.spinner(" Analyzing and summarizing notes..."):
             result = get_response(prompt)
 
         st.markdown("""
         <div class="response-card">
-            <h3>📄 Summary Results</h3>
+            <h3> Summary Results</h3>
         </div>
         """, unsafe_allow_html=True)
 

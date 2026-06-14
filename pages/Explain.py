@@ -1,14 +1,12 @@
 import streamlit as st
 from gemini_helper import get_response
 
-# ---------- PAGE CONFIG ----------
 st.set_page_config(
     page_title="Explain Concepts",
     page_icon="📖",
     layout="wide"
 )
 
-# ---------- CUSTOM CSS ----------
 st.markdown("""
 <style>
 .main-header{
@@ -71,50 +69,47 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ---------- HEADER ----------
 st.markdown("""
 <div class="main-header">
-    <h1>📖 Explain Concepts</h1>
+    <h1> Explain Concepts</h1>
     <p>Learn any topic with AI-powered explanations tailored to your level</p>
 </div>
 """, unsafe_allow_html=True)
 
-# ---------- FEATURES ----------
 col1, col2, col3 = st.columns(3)
 
 with col1:
     st.markdown("""
     <div class="feature-box">
-        🎯 Easy to Understand
+         Easy to Understand
     </div>
     """, unsafe_allow_html=True)
 
 with col2:
     st.markdown("""
     <div class="feature-box">
-        📚 Real-Life Examples
+        Real-Life Examples
     </div>
     """, unsafe_allow_html=True)
 
 with col3:
     st.markdown("""
     <div class="feature-box">
-        🧠 AI-Powered Learning
+         AI-Powered Learning
     </div>
     """, unsafe_allow_html=True)
 
 st.write("")
 
-# ---------- INPUT SECTION ----------
 st.markdown('<div class="input-card">', unsafe_allow_html=True)
 
 topic = st.text_input(
-    "📌 Enter Topic",
+    " Enter Topic",
     placeholder="Example: Machine Learning, Photosynthesis, Blockchain..."
 )
 
 level = st.selectbox(
-    "🎓 Select Difficulty Level",
+    " Select Difficulty Level",
     [
         "Beginner",
         "Intermediate",
@@ -124,8 +119,7 @@ level = st.selectbox(
 
 st.markdown('</div>', unsafe_allow_html=True)
 
-# ---------- BUTTON ----------
-if st.button("🚀 Explain Now"):
+if st.button(" Explain Now"):
 
     if not topic:
         st.warning("Please enter a topic.")
@@ -141,12 +135,12 @@ if st.button("🚀 Explain Now"):
         - Key points
         """
 
-        with st.spinner("🤖 AI is preparing your explanation..."):
+        with st.spinner(" AI is preparing your explanation..."):
             response = get_response(prompt)
 
         st.markdown("""
         <div class="response-card">
-            <h3>📘 Explanation</h3>
+            <h3> Explanation</h3>
         </div>
         """, unsafe_allow_html=True)
 

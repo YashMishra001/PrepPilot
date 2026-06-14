@@ -2,18 +2,12 @@ import streamlit as st
 import json
 from gemini_helper import get_response
 
-# ----------------------------------
-# PAGE CONFIG
-# ----------------------------------
 st.set_page_config(
     page_title="AI Quiz Generator",
     page_icon="❓",
     layout="wide"
 )
 
-# ----------------------------------
-# MODERN CSS
-# ----------------------------------
 st.markdown("""
 <style>
 
@@ -131,9 +125,6 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ----------------------------------
-# SESSION STATE
-# ----------------------------------
 if "quiz" not in st.session_state:
     st.session_state.quiz = None
 
@@ -143,11 +134,8 @@ if "submitted" not in st.session_state:
 if "score" not in st.session_state:
     st.session_state.score = 0
 
-# ----------------------------------
-# HEADER
-# ----------------------------------
 st.markdown(
-    "<h1 class='main-title'>❓ AI Quiz Generator</h1>",
+    "<h1 class='main-title'> AI Quiz Generator</h1>",
     unsafe_allow_html=True
 )
 
@@ -158,7 +146,7 @@ st.markdown(
 
 st.markdown("""
 <div class="hero">
-    <h3>🎯 Test Your Knowledge</h3>
+    <h3> Test Your Knowledge</h3>
     <p>
         Generate customized quizzes on any topic and instantly evaluate
         your understanding with detailed scoring.
@@ -166,18 +154,15 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# ----------------------------------
-# INPUT SECTION
-# ----------------------------------
 st.markdown('<div class="input-card">', unsafe_allow_html=True)
 
 topic = st.text_input(
-    "📚 Enter Topic",
+    "Enter Topic",
     placeholder="Machine Learning"
 )
 
 num_questions = st.slider(
-    "📝 Number of Questions",
+    " Number of Questions",
     5,
     20,
     10
@@ -185,10 +170,7 @@ num_questions = st.slider(
 
 st.markdown('</div>', unsafe_allow_html=True)
 
-# ----------------------------------
-# GENERATE QUIZ
-# ----------------------------------
-if st.button("🚀 Generate Quiz"):
+if st.button("Generate Quiz"):
 
     if not topic.strip():
         st.warning("Please enter a topic.")
@@ -212,7 +194,7 @@ if st.button("🚀 Generate Quiz"):
 
     try:
 
-        with st.spinner("🤖 Generating quiz..."):
+        with st.spinner(" Generating quiz..."):
 
             result = get_response(prompt)
 
@@ -226,7 +208,6 @@ if st.button("🚀 Generate Quiz"):
             st.session_state.submitted = False
             st.session_state.score = 0
 
-            # Clear old answers
             keys_to_delete = [
                 key for key in st.session_state.keys()
                 if key.startswith("radio_q_")
@@ -241,9 +222,6 @@ if st.button("🚀 Generate Quiz"):
         st.error("Failed to generate quiz.")
         st.code(str(e))
 
-# ----------------------------------
-# DISPLAY QUIZ
-# ----------------------------------
 if st.session_state.quiz:
 
     quiz = st.session_state.quiz
@@ -269,9 +247,6 @@ if st.session_state.quiz:
             index=None
         )
 
-        # ----------------------------------
-        # SHOW RESULTS AFTER SUBMIT
-        # ----------------------------------
         if st.session_state.submitted:
 
             user_answer = st.session_state.get(
@@ -283,28 +258,25 @@ if st.session_state.quiz:
             if user_answer == correct_answer:
 
                 st.success(
-                    f"✅ Correct: {correct_answer}"
+                    f" Correct: {correct_answer}"
                 )
 
             else:
 
                 st.error(
-                    f"❌ Your Answer: {user_answer}"
+                    f" Your Answer: {user_answer}"
                 )
 
                 st.success(
-                    f"✅ Correct Answer: {correct_answer}"
+                    f"Correct Answer: {correct_answer}"
                 )
 
         st.markdown("---")
 
-    # ----------------------------------
-    # SUBMIT QUIZ
-    # ----------------------------------
     if not st.session_state.submitted:
 
         if st.button(
-            "🎯 Submit Quiz",
+            "Submit Quiz",
             type="primary"
         ):
 
@@ -324,9 +296,6 @@ if st.session_state.quiz:
 
             st.rerun()
 
-    # ----------------------------------
-    # RESULTS
-    # ----------------------------------
     if st.session_state.submitted:
 
         score = st.session_state.score
@@ -339,7 +308,7 @@ if st.session_state.quiz:
 
         st.markdown("""
         <div class="result-card">
-            <h2>🏆 Quiz Results</h2>
+            <h2> Quiz Results</h2>
         </div>
         """, unsafe_allow_html=True)
 
@@ -371,25 +340,24 @@ if st.session_state.quiz:
 
         st.progress(score / total)
 
-        # Performance Message
         if percentage >= 90:
             st.success(
-                "🏆 Outstanding! You're a master of this topic."
+                " Outstanding! You're a master of this topic."
             )
 
         elif percentage >= 75:
             st.success(
-                "🔥 Great Job! Strong understanding demonstrated."
+                " Great Job! Strong understanding demonstrated."
             )
 
         elif percentage >= 60:
             st.warning(
-                "👍 Good Work! A little more practice will help."
+                " Good Work! A little more practice will help."
             )
 
         else:
             st.error(
-                "📚 Keep Learning! Review the topic and try again."
+                " Keep Learning! Review the topic and try again."
             )
 
         st.markdown("""
@@ -402,10 +370,7 @@ if st.session_state.quiz:
         </div>
         """, unsafe_allow_html=True)
 
-        # ----------------------------------
-        # RESTART QUIZ
-        # ----------------------------------
-        if st.button("🔄 Restart Quiz"):
+        if st.button(" Restart Quiz"):
 
             keys_to_delete = [
                 key for key in st.session_state.keys()
